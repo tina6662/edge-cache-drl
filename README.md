@@ -49,10 +49,20 @@ from env import EdgeCacheEnv, decode_action
 env = EdgeCacheEnv()
 obs, info = env.reset(seed=0)
 obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
-print(info)   # {'hit': ..., 'delay': ..., 'backhaul_bytes': ..., 'file_id': ...}
+print(info)   # {'hit': ..., 'delay': ..., 'backhaul_bytes': ..., 'bandwidth': ..., 'file_id': ...}
 ```
 
-> ⚠️ 目前環境是**介面版**：格式都定好了，但數值是隨機的。可以先拿來把程式跑通，
-> A 完成真正的模擬後格式不會變，直接 `git pull` 就能用。
+**固定測試序列（B 寫 baseline 用）：**
 
-Observation、Action、info 的詳細格式寫在 `env/edge_cache_env.py` 最上面。
+```python
+from env import make_trace
+
+file_ids, sizes = make_trace()   # 預設用 config.TEST_SEED
+```
+
+`make_trace(seed)` 產生的請求，和 `env.reset(seed=seed)` 之後環境實際送出的請求完全一樣，
+所以 Belady 這種需要知道未來的方法可以直接用。
+
+**檢查環境：** `python -m env.sanity_check`
+
+Observation、Action、Reward、info 的詳細格式寫在 `env/edge_cache_env.py` 最上面。
