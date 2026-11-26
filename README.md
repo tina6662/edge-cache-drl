@@ -11,6 +11,7 @@
 |---|---|---|
 | `config.py` | A | 共用參數（N、C、B…） |
 | `env/` | A | `EdgeCacheEnv` 環境 |
+| `plots/hit_curve.py` | A | 命中率隨時間變化的曲線（用法寫在檔案最上面） |
 | `baselines/` | B | LRU、LFU、Random、Belady、`evaluate()` |
 | `train_dqn.py` | C | DQN 訓練 |
 | `extensions/` | D | Double / Dueling DQN、消融實驗 |
