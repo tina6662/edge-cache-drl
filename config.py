@@ -4,6 +4,8 @@
 N_FILES = 50              # 檔案總數 N
 ZIPF_ALPHA = 0.8          # Zipf 分佈參數 α，越大熱門度越集中
 FILE_SIZE_RANGE = (1.0, 10.0)   # 檔案大小範圍（MB）
+PEAK_HOUR = 20            # 尖峰時段（20 點），離峰排行在 12 小時後最強
+DRIFT_SWAPS = 2           # 每個時段隨機交換幾對檔案的名次，讓熱門度慢慢漂移
 
 # ---------- 快取 ----------
 CACHE_SIZE = 10           # 快取容量 C（可放幾個檔案）
@@ -12,6 +14,7 @@ CACHE_SIZE = 10           # 快取容量 C（可放幾個檔案）
 REQUESTS_PER_SLOT = 20    # 每個時段的請求數 M
 BANDWIDTH_PER_SLOT = 100.0      # 每個時段的總頻寬 B（MB/s）
 BANDWIDTH_LEVELS = (2.0, 5.0, 10.0)  # 低 / 中 / 高 三個頻寬等級（MB/s）
+MIN_BANDWIDTH = 0.5       # 頻寬預算用完時的保底頻寬（MB/s）
 BACKHAUL_DELAY = 0.5      # cache miss 時的回程延遲 d_bh（秒）
 
 # ---------- 時間 ----------
