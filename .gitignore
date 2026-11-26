@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+# 訓練好的模型檔通常很大，不要推上來
+*.zip
+*.pt
+logs/
