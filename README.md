@@ -17,6 +17,7 @@
 | `extensions/` | D | Double / Dueling DQN、消融實驗 |
 | `results/` | 全部 | 所有圖表和數據輸出到這裡 |
 | `docs/` | E | 背景資料 |
+| `report/` | E | 整理各組結果、產出報告圖表（`python -m report.make_figures` → `results/final/`） |
 
 ## 規則
 
